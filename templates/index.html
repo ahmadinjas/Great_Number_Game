@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Great Number Game</title>
+  </head>
+  <body>
+    <h1>Welcome to the Great Number Game!</h1>
+    <p>I am thinking of a number between 1 and 100</p>
+    <p>Take a guess!</p>
+
+    {% if result == 'low' %}
+    <div
+      style="background-color: red; color: white; width: 200px; height: 200px"
+    >
+      <h1>Too low!</h1>
+    </div>
+    {% elif result == 'high' %}
+    <div
+      style="background-color: red; color: white; width: 200px; height: 200px"
+    >
+      <h1>Too high!</h1>
+    </div>
+    {%elif result == 'invalid' %}
+    <div
+      style="
+        background-color: orange;
+        color: white;
+        width: 250px;
+        height: 250px;
+      "
+    >
+      <h1>Please guess a number between 1 and 100!</h1>
+    </div>
+    {% elif result == 'correct' %}
+    <div
+      style="background-color: green; color: white; width: 200px; height: 200px"
+    >
+      <h1>{{ session['number'] }} was the number!</h1>
+      <p>You guessed it in {{ session['attempts'] }} attempts!</p>
+      <form action="/reset">
+        <input type="submit" value="Play again!" />
+      </form>
+    </div>
+    {% endif %} {% if result != 'correct' %}
+    <form action="/guess" method="post">
+      <input type="number" name="number" />
+      <input type="submit" value="Submit" />
+    </form>
+    {% endif %}
+  </body>
+</html>
